@@ -1,0 +1,25 @@
+﻿@page
+@model AddressesApp.Pages.AddModel
+
+<h2>Добавить адрес</h2>
+
+<form method="post">
+
+    <label>Введите адрес</label>
+
+    <br />
+
+    <input asp-for="Address"
+           style="width:600px" />
+
+    <br /><br />
+
+    <button type="submit">
+        Сохранить
+    </button>
+
+</form>
+
+<br />
+
+<a href="/">Вернуться</a>

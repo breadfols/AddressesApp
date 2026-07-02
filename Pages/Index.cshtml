@@ -1,0 +1,62 @@
+﻿@page
+@model AddressesApp.Pages.IndexModel
+
+<h2>Таблица T1 (Необработанные адреса)</h2>
+
+<p>
+    <a href="/Add">Добавить адрес</a>
+</p>
+
+<table border="1" cellpadding="5">
+    <thead>
+        <tr>
+            <th>ID_ADDR</th>
+            <th>ADDRESS</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model.RawAddresses)
+        {
+            <tr>
+                <td>@item.ID_ADDR</td>
+                <td>@item.ADDRESS</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<br />
+<hr />
+<br />
+
+<h2>Таблица T2 (Разобранные адреса)</h2>
+
+<table border="1" cellpadding="5">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>ID_ADDR</th>
+            <th>Город</th>
+            <th>Район</th>
+            <th>Улица</th>
+            <th>Дом</th>
+            <th>Квартира</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model.ParsedAddresses)
+        {
+            <tr>
+                <td>@item.ID</td>
+                <td>@item.ID_ADDR</td>
+                <td>@item.CITY</td>
+                <td>@item.LOCALITY</td>
+                <td>@item.STREET</td>
+                <td>@item.HOUSE</td>
+                <td>@item.APARTMENT</td>
+            </tr>
+        }
+    </tbody>
+</table>
